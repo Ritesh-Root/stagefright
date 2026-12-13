@@ -1,0 +1,37 @@
+{
+  "name": "stagefright",
+  "version": "0.1.0",
+  "description": "Rehearse a talk with a teleprompter and see which lines raised your pulse, measured by webcam with the Presage SmartSpectra SDK.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "check": "npm test && npm run build"
+  },
+  "overrides": {
+    "koffi": "2.16.4",
+    "protobufjs": "7.6.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "5.3.1",
+    "@fontsource/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "esbuild": "0.28.2"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "koffi": false,
+    "protobufjs": false
+  }
+}
