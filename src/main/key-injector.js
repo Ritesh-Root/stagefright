@@ -17,12 +17,15 @@ export function installKeyInjector(ipcMain, webContents, getKey) {
     if (!port) return;
     port.on('message', (msg) => {
       const data = msg?.data;
-      if (data?.kind !== 'configure' || !data.options || typeof data.options !== 'object') return;
+      if (data?.kind !== 'configure') return;
+      // Missing or odd options would fall through to SDK defaults, which may include breathing.
+      if (!data.options || typeof data.options !== 'object') data.options = {};
       const opts = data.options;
       opts.apiKey = getKey();
-      opts.requestedMetrics = Array.isArray(opts.requestedMetrics)
+      const kept = Array.isArray(opts.requestedMetrics)
         ? opts.requestedMetrics.filter((m) => ALLOWED_METRICS.includes(m))
-        : [...FACE_METRICS];
+        : [];
+      opts.requestedMetrics = kept.length ? kept : [...FACE_METRICS];
     });
   };
   ipcMain.on(ATTACH_CHANNEL, onAttach);

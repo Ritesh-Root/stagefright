@@ -43,6 +43,23 @@ test('strips breathing and unavailable metrics and fills a missing list', () => 
   assert.deepEqual(seen[1].options.requestedMetrics, FACE_METRICS);
 });
 
+test('never lets SDK defaults apply: empty lists and missing options become face-only', () => {
+  const ipcMain = new EventEmitter();
+  const wc = {};
+  const seen = [];
+  installKeyInjector(ipcMain, wc, () => 'k');
+  sdkListener(ipcMain, seen);
+  const port = attach(ipcMain, wc);
+  port.emit('message', { data: { kind: 'configure', options: { requestedMetrics: [0, 1, 2] } } });
+  port.emit('message', { data: { kind: 'configure' } });
+  port.emit('message', { data: { kind: 'configure', options: 'x' } });
+  for (const m of seen) {
+    assert.deepEqual(m.options.requestedMetrics, FACE_METRICS);
+    assert.equal(m.options.apiKey, 'k');
+  }
+  assert.equal(seen.length, 3);
+});
+
 test('ignores other senders and stops after dispose', () => {
   const ipcMain = new EventEmitter();
   const wc = {};
