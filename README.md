@@ -96,7 +96,7 @@ npm test        # unit tests (node:test)
 npm run check   # tests and a production build
 ```
 
-Layout: `src/main` (Electron main process, window hardening, key handling), `src/capture` (SDK and simulated signal sources), `src/scoring` (cue splitting and scoring, pure functions), `src/renderer` (screens and storage).
+Layout: `src/main` (Electron main process, window hardening, key handling), `src/capture` (SDK and simulated signal sources), `src/scoring` (cue splitting and scoring, pure functions), `src/renderer` (React screens built on Astryx components, and IndexedDB storage), `src/themes/stage` (the Astryx theme: colors, type and radii). `npm run build` bundles the renderer into `dist/`, and the window loads `dist/index.html`.
 
 ## Licence
 
@@ -104,4 +104,6 @@ StageFright is MIT licensed (see `LICENSE`). It depends on:
 
 - `@smartspectra/node-sdk` 3.5.0, proprietary, under Presage's terms (its own LICENSE, NOTICE and the LGPL notices for the ffmpeg it bundles ship inside the package)
 - Electron 45.7.0 and esbuild 0.28.2, MIT
+- Astryx 0.7.19 (`@astryxdesign/core`, `theme-chocolate`, `cli`), React 19.3.1 and StyleX 0.19.2, MIT
+- Lucide icons 1.66.0, ISC
 - Fraunces, Atkinson Hyperlegible Next and IBM Plex Mono via Fontsource, SIL Open Font License 1.1
