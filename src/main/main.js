@@ -46,6 +46,8 @@ async function createWindow() {
   });
 
   // Order matters: the key injector must be registered before the SDK's listener.
+  // webRequest doesn't see WebRTC ICE traffic; the app never uses WebRTC, so keep it off the network.
+  win.webContents.setWebRTCIPHandlingPolicy('disable_non_proxied_udp');
   const dispose = installKeyInjector(ipcMain, win.webContents, () => apiKey);
   bindSmartSpectraIpc(win, {
     logger: (level, msg) => console[level === 'info' ? 'log' : level](`[smartspectra] ${msg}`),

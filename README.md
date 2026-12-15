@@ -80,7 +80,7 @@ StageFright asks for consent on first launch and reminds you before each calibra
 - *Insight snapshots.* While pulse is measured, the SmartSpectra SDK may send summary numbers (pulse rate and HRV, no video or images) to Presage's LLM insight service on its own: the first when pulse steadies, then about once a minute. Presage's SDK docs say these snapshots need breathing and pulse measured together; StageFright never requests breathing, but it can't turn the feature off directly and this hasn't been checked with a live key yet. The main process blocks any insight request from the app window, and it drops any reply unread; the Privacy screen counts them. In "blinks and expressions only" mode no pulse is measured.
 - *Telemetry.* The SDK can send usage telemetry to Presage. StageFright turns it off; you can turn it on in Privacy.
 
-StageFright has no account, server or AI service of its own. The app window can't reach the network: its Content Security Policy only allows local files, and the main process cancels every other request.
+StageFright has no account, server or AI service of its own. The app window can't reach the network: its Content Security Policy only allows local files, the main process cancels every other request, and WebRTC is limited to proxied connections (the app has no proxy and never opens one).
 
 **The API key** is read from the environment by the main process, removed from the environment before the window opens, and added to the SDK's configuration in the main process. The window never sees it.
 
