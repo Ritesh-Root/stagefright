@@ -13,7 +13,7 @@ import { Divider } from '@astryxdesign/core/Divider';
 import { ScreenTitle } from '../parts.jsx';
 import curtain from '../art/curtain.jpg';
 
-export const INSIGHT_TEXT = 'While your pulse is measured, the SmartSpectra SDK automatically sends summary numbers (pulse rate and heart rate variability; no video, pictures or sound) to Presage’s insight service, about once a minute. StageFright cannot switch this off. It never asks for these insights and drops any reply unread; the Privacy screen counts them. In blinks-and-expressions-only mode no pulse is measured.';
+export const INSIGHT_TEXT = 'While your pulse is measured, the SmartSpectra SDK may send summary numbers (pulse rate and heart rate variability; no video, pictures or sound) to Presage’s insight service on its own, about once a minute. Presage’s documentation says this needs breathing measurement too, which StageFright never turns on, but StageFright cannot switch it off directly. It never asks for these insights and drops any reply unread; the Privacy screen counts them. In blinks-and-expressions-only mode no pulse is measured.';
 export const DISCLAIMER = 'Rehearsal feedback only. Not a medical device; it does not diagnose or treat anything.';
 
 function Block({ title, children }) {

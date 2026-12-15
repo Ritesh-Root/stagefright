@@ -171,6 +171,8 @@ export default function Rehearse({ app, params, settings }) {
     })();
     const onKey = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('[role="alertdialog"]')) return;
+      // Space on a focused control presses that control, not the next cue.
+      if (e.key === ' ' && e.target instanceof Element && e.target.closest('button,input,textarea,[role="switch"],[role="checkbox"]')) return;
       if (e.key === 'Escape') { e.preventDefault(); act.current.end(); }
       else if (NEXT_KEYS.has(e.key)) { e.preventDefault(); act.current.step(1); }
       else if (PREV_KEYS.has(e.key)) { e.preventDefault(); act.current.step(-1); }

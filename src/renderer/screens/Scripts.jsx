@@ -39,7 +39,7 @@ function ScriptBlock({ app, script, runs, onEdit }) {
       <HStack gap={3} vAlign="center" justify="between" wrap="wrap">
         <VStack gap={0.5}>
           <Heading level={3}>{script.title}</Heading>
-          <Text type="supporting" color="secondary">{`${n} cues, ${runs.length === 1 ? '1 run' : `${runs.length} runs`}`}</Text>
+          <Text type="supporting" color="secondary">{`${n === 1 ? '1 cue' : `${n} cues`}, ${runs.length === 1 ? '1 run' : `${runs.length} runs`}`}</Text>
         </VStack>
         <HStack gap={2}>
           <Button label="Rehearse" variant="primary" size="sm" icon={<Icon icon={Play} />} onClick={() => app.startRehearsal(script.id)} />
@@ -56,23 +56,31 @@ function ScriptBlock({ app, script, runs, onEdit }) {
 
 function Editor({ app, draft, setDraft, onSaved }) {
   const check = scriptCheck(draft.text);
-  const [saved, setSaved] = useState(false);
+  // Id of the script just saved; the note hides on edit or when another draft opens.
+  const [saved, setSaved] = useState(null);
+  const [error, setError] = useState(null);
   const save = async () => {
-    const s = await app.store.saveScript({ id: draft.id, title: draft.title.trim() || check.cues[0].slice(0, 60), text: draft.text });
-    setDraft({ id: s.id, title: s.title, text: s.text });
-    setSaved(true);
-    onSaved();
-    return s;
+    try {
+      const s = await app.store.saveScript({ id: draft.id, title: draft.title.trim() || check.cues[0].slice(0, 60), text: draft.text });
+      setDraft({ id: s.id, title: s.title, text: s.text });
+      setSaved(s.id);
+      setError(null);
+      onSaved();
+      return s;
+    } catch {
+      setError('The script could not be saved. Try again; if it keeps failing, restart StageFright.');
+      return null;
+    }
   };
   return (
     <Card padding={5}>
       <VStack gap={4}>
         <Heading level={2}>{draft.id ? 'Edit script' : 'New script'}</Heading>
         <TextInput label="Title" value={draft.title} placeholder="For example: Conference keynote"
-          onChange={(v) => { setSaved(false); setDraft({ ...draft, title: v.slice(0, 120) }); }} />
+          onChange={(v) => { setSaved(null); setDraft({ ...draft, title: v.slice(0, 120) }); }} />
         <TextArea label="Script" rows={10} value={draft.text}
           placeholder="Paste your talk here. Each line becomes a cue; long lines are split at the ends of sentences."
-          onChange={(v) => { setSaved(false); setDraft({ ...draft, text: v }); }} />
+          onChange={(v) => { setSaved(null); setDraft({ ...draft, text: v }); }} />
         <VStack gap={2}>
           <HStack gap={2} vAlign="center" justify="between">
             <Text type="label">Cue split</Text>
@@ -91,10 +99,11 @@ function Editor({ app, draft, setDraft, onSaved }) {
         </VStack>
         <HStack gap={2} vAlign="center" wrap="wrap">
           <Button label="Rehearse this script" variant="primary" icon={<Icon icon={Play} />} isDisabled={!check.ok}
-            onClick={async () => { const s = await save(); app.startRehearsal(s.id); }} />
+            onClick={async () => { const s = await save(); if (s) app.startRehearsal(s.id); }} />
           <Button label="Save script" variant="secondary" isDisabled={!check.ok} onClick={save} />
-          {saved && <Text type="supporting" color="secondary" role="status">Saved.</Text>}
+          {saved != null && saved === draft.id && <Text type="supporting" color="secondary" role="status">Saved.</Text>}
         </HStack>
+        {error && <Banner status="error" title={error} />}
       </VStack>
     </Card>
   );

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   clock, scriptCheck, cuesCompleted, previousRun, describeChange, levelLabel, signedPct, bpm,
+  countsOf, shortDate,
 } from '../src/renderer/format.js';
 
 test('clock formats elapsed ms as mm:ss', () => {
@@ -52,4 +53,22 @@ test('labels and numbers', () => {
   assert.equal(signedPct(-0.02), '-2%');
   assert.equal(bpm(77.6), '78 bpm');
   assert.equal(bpm(null), 'no steady reading');
+});
+
+test('edge values never print NaN, Infinity or -0', () => {
+  assert.equal(signedPct(-0.004), '+0%');
+  assert.equal(signedPct(NaN), '');
+  assert.equal(clock(Infinity), '00:00');
+  assert.equal(clock(undefined), '00:00');
+});
+
+test('countsOf fills missing levels with zero', () => {
+  assert.deepEqual(countsOf(undefined), { green: 0, amber: 0, red: 0, unlit: 0 });
+  assert.deepEqual(countsOf({ summary: { counts: { red: 2 } } }), { green: 0, amber: 0, red: 2, unlit: 0 });
+});
+
+test('shortDate shows day and time', () => {
+  const s = shortDate(Date.UTC(2026, 11, 15, 12, 24));
+  assert.match(s, /15/);
+  assert.match(s, /\d{2}:\d{2}|\d{1,2}:\d{2}/);
 });

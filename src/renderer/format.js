@@ -12,13 +12,18 @@ export const levelLabel = (level) => LEVELS[level] ?? 'Not reached';
 
 // Elapsed time as mm:ss (minutes keep counting past 59).
 export function clock(ms) {
-  const s = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+  const n = Number(ms);
+  const s = Number.isFinite(n) ? Math.max(0, Math.floor(n / 1000)) : 0;
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
 export const bpm = (x) => (Number.isFinite(x) ? `${Math.round(x)} bpm` : 'no steady reading');
 
-export const signedPct = (x) => `${x >= 0 ? '+' : '-'}${Math.abs(Math.round(x * 100))}%`;
+export function signedPct(x) {
+  const p = Math.round(x * 100);
+  if (!Number.isFinite(p)) return '';
+  return `${p >= 0 ? '+' : '-'}${Math.abs(p)}%`;
+}
 
 // What the editor tells the speaker about a pasted script.
 export function scriptCheck(text) {

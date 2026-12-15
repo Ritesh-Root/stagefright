@@ -30,6 +30,7 @@ async function inTx(stores, mode, fn) {
     t.oncomplete = resolve;
     t.onerror = t.onabort = () => reject(t.error);
   });
+  committed.catch(() => {}); // a failed request already rejects below; avoid a second unhandled rejection
   const out = fn(t);
   const value = out instanceof IDBRequest ? await done(out) : out;
   await committed;

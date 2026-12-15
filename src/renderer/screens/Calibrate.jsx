@@ -220,7 +220,7 @@ export default function Calibrate({ app, params }) {
             <Text color="secondary">The camera reads your pulse, blinks and expressions on this computer; nothing is recorded. Press Esc to stop at any time.</Text>
           </VStack>
           <HStack gap={6} wrap="wrap" vAlign="start">
-            <StackItem size="fill" style={{ flexBasis: 'calc(var(--spacing-12) * 8)' }}>
+            <StackItem size="fill" style={{ flexBasis: 'calc(var(--spacing-12) * 6)' }}>
               <Card padding={4}>
                 <VStack gap={3}>
                   <HStack justify="between" vAlign="center">
@@ -239,7 +239,7 @@ export default function Calibrate({ app, params }) {
                 </VStack>
               </Card>
             </StackItem>
-            <StackItem size="fill" style={{ flexBasis: 'calc(var(--spacing-12) * 8)' }}>
+            <StackItem size="fill" style={{ flexBasis: 'calc(var(--spacing-12) * 6)' }}>
               <Card padding={6}>
                 <VStack gap={0} aria-live="polite" key={step}>{panel}</VStack>
               </Card>
