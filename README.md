@@ -55,8 +55,10 @@ npm start -- --simulate
 Run with the SDK:
 
 ```bash
-SMARTSPECTRA_API_KEY=your-key npm start
+read -rs SMARTSPECTRA_API_KEY && export SMARTSPECTRA_API_KEY && npm start
 ```
+
+Paste the key and press Enter. It isn't shown and doesn't go into shell history.
 
 The first `npm start` downloads the Electron binary. On macOS the system asks for camera access the first time.
 
@@ -75,7 +77,7 @@ StageFright asks for consent on first launch and reminds you before each calibra
 **Sent off your computer.**
 
 - *Key check.* The SDK sends your API key to Presage to validate it and count usage.
-- *Insight snapshots.* While pulse is measured, the SmartSpectra SDK automatically sends summary numbers (pulse rate and HRV, no video or images) to Presage's LLM insight service: the first when pulse steadies, then about once a minute. StageFright can't turn this off. It never asks for insights, and it drops any reply unread; the Privacy screen counts them. In "blinks and expressions only" mode no pulse is measured.
+- *Insight snapshots.* While pulse is measured, the SmartSpectra SDK may send summary numbers (pulse rate and HRV, no video or images) to Presage's LLM insight service on its own: the first when pulse steadies, then about once a minute. Presage's SDK docs say these snapshots need breathing and pulse measured together; StageFright never requests breathing, but it can't turn the feature off directly and this hasn't been checked with a live key yet. The main process blocks any insight request from the app window, and it drops any reply unread; the Privacy screen counts them. In "blinks and expressions only" mode no pulse is measured.
 - *Telemetry.* The SDK can send usage telemetry to Presage. StageFright turns it off; you can turn it on in Privacy.
 
 StageFright has no account, server or AI service of its own. The app window can't reach the network: its Content Security Policy only allows local files, and the main process cancels every other request.

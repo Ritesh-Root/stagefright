@@ -6,6 +6,20 @@ import { isAllowedRequest } from '../src/main/security.js';
 const root = '/apps/stagefright';
 const file = (p) => pathToFileURL(p).href;
 
+test('allows only the built page folder, not the rest of the project', () => {
+  const dist = '/apps/stagefright/dist';
+  assert.ok(isAllowedRequest(file('/apps/stagefright/dist/app.js'), dist));
+  assert.ok(isAllowedRequest(file('/apps/stagefright/dist/assets/x.woff2'), dist));
+  assert.ok(!isAllowedRequest(file('/apps/stagefright/.env'), dist));
+  assert.ok(!isAllowedRequest(file('/apps/stagefright/.git/config'), dist));
+});
+
+test('main passes the dist folder to hardenSession', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const src = await readFile(new URL('../src/main/main.js', import.meta.url), 'utf8');
+  assert.match(src, /hardenSession\(session\.defaultSession, path\.join\(appRoot, 'dist'\)\)/);
+});
+
 test('allows only app files and local schemes', () => {
   assert.ok(isAllowedRequest(file('/apps/stagefright/dist/app.js'), root));
   assert.ok(isAllowedRequest('blob:file:///abc', root));

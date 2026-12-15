@@ -30,6 +30,18 @@ test('sets the key on configure before the SDK listener reads it', () => {
   assert.deepEqual(seen[1], { kind: 'start' });
 });
 
+test('blocks insight requests before the SDK listener sees them', () => {
+  const ipcMain = new EventEmitter();
+  const wc = {};
+  const seen = [];
+  installKeyInjector(ipcMain, wc, () => 'test-key');
+  sdkListener(ipcMain, seen);
+  const port = attach(ipcMain, wc);
+  port.emit('message', { data: { kind: 'requestInsight', text: 'anything' } });
+  assert.equal(seen[0].kind, 'blocked:requestInsight');
+  assert.equal(seen[0].text, undefined);
+});
+
 test('strips breathing and unavailable metrics and fills a missing list', () => {
   const ipcMain = new EventEmitter();
   const wc = {};

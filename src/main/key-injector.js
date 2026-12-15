@@ -5,8 +5,9 @@
 // Relies on @smartspectra/node-sdk 3.5.0 internals; re-check on upgrade.
 export const ATTACH_CHANNEL = 'smartspectra:attach';
 
-// Pulse rate, HRV, blinking, expressions. Breathing (0-2) is never requested: with breathing plus
-// cardio the SDK sends vitals snapshots to Presage's insight service on its own.
+// Pulse rate, HRV, blinking, expressions. Breathing (0-2) is never requested: Presage's insight docs say
+// automatic vitals snapshots need breathing plus cardio. The consent text still says snapshots may be sent,
+// because that has not been checked against a live key.
 export const ALLOWED_METRICS = [12, 14, 15, 17];
 export const FACE_METRICS = [12, 14];
 
@@ -17,6 +18,8 @@ export function installKeyInjector(ipcMain, webContents, getKey) {
     if (!port) return;
     port.on('message', (msg) => {
       const data = msg?.data;
+      // The app never asks for insights; renaming the kind makes the SDK drop it as unknown.
+      if (data?.kind === 'requestInsight') { data.kind = 'blocked:requestInsight'; delete data.text; return; }
       if (data?.kind !== 'configure') return;
       // Missing or odd options would fall through to SDK defaults, which may include breathing.
       if (!data.options || typeof data.options !== 'object') data.options = {};

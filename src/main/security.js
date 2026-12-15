@@ -21,7 +21,8 @@ export function isAllowedRequest(url, appRoot) {
 
 export function hardenSession(ses, appRoot) {
   ses.setPermissionRequestHandler((wc, permission, callback, details) => {
-    const videoOnly = (details.mediaTypes ?? []).every((t) => t === 'video');
+    const types = details.mediaTypes ?? [];
+    const videoOnly = types.length > 0 && types.every((t) => t === 'video'); // [].every() is true
     callback(permission === 'media' && videoOnly && isAppUrl(details.requestingUrl ?? wc.getURL(), appRoot));
   });
   ses.setPermissionCheckHandler((wc, permission) =>

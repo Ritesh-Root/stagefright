@@ -19,7 +19,8 @@ app.enableSandbox();
 app.on('web-contents-created', (_e, contents) => lockDownContents(contents));
 
 async function createWindow() {
-  hardenSession(session.defaultSession, appRoot);
+  // Only the built page folder: a file:// page can fetch any allowed file:// URL.
+  hardenSession(session.defaultSession, path.join(appRoot, 'dist'));
   if (process.platform === 'darwin' && mode === 'live') {
     await systemPreferences.askForMediaAccess('camera');
   }
