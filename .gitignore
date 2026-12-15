@@ -4,3 +4,9 @@ dist/
 *.log
 .env
 .env.*
+.worktrees/
+.superpowers/
+graphify-out/
+GEMINI.md
+PLAN.md
+CLAUDE.local.md
