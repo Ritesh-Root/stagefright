@@ -30,11 +30,19 @@ test('splitScript keeps a single over-long sentence whole', () => {
   assert.deepEqual(splitScript(`${long} Short one.`), [long, 'Short one.']);
 });
 
-test('buildCueWindows keeps the last visit per cue, sorted by cue', () => {
+test('buildCueWindows keeps the longest visit per cue, sorted by cue', () => {
   const visits = [{ cue: 0, t: 0 }, { cue: 1, t: 10e3 }, { cue: 0, t: 20e3 }, { cue: 1, t: 25e3 }];
   assert.deepEqual(buildCueWindows(visits, 40e3, 2), [
-    { cue: 0, start: 20e3, end: 25e3 },
+    { cue: 0, start: 0, end: 10e3 },
     { cue: 1, start: 25e3, end: 40e3 },
+  ]);
+});
+
+test('buildCueWindows ignores a stray back-press on a cue', () => {
+  const visits = [{ cue: 0, t: 0 }, { cue: 1, t: 40e3 }, { cue: 0, t: 41e3 }, { cue: 1, t: 42e3 }];
+  assert.deepEqual(buildCueWindows(visits, 60e3, 2), [
+    { cue: 0, start: 0, end: 40e3 },
+    { cue: 1, start: 42e3, end: 60e3 },
   ]);
 });
 

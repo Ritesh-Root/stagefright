@@ -59,6 +59,8 @@ export default function Rehearse({ app, params, settings }) {
 
   const showError = (err) => {
     if (!r.current.alive) return;
+    // Keep what was rehearsed: a source failure mid-run saves the finished cues instead of discarding them.
+    if (r.current.stage === 'run' && cuesCompleted(r.current.visits) >= 1) { r.current.endT = Date.now(); return finish(); }
     clearInterval(r.current.clock);
     app.endSource();
     setError(err);

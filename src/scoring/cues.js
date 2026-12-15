@@ -31,7 +31,9 @@ export function buildCueWindows(visits, endT, cueCount) {
     if (!Number.isInteger(v.cue) || v.cue < 0 || v.cue >= cueCount) return;
     const end = i + 1 < visits.length ? visits[i + 1].t : endT;
     if (!(end > v.t)) return;
-    last.set(v.cue, { cue: v.cue, start: v.t, end });
+    // Keep the longest visit: a brief back-press must not replace the real reading.
+    const prev = last.get(v.cue);
+    if (!prev || end - v.t > prev.end - prev.start) last.set(v.cue, { cue: v.cue, start: v.t, end });
   });
   return [...last.values()].sort((a, b) => a.cue - b.cue);
 }
