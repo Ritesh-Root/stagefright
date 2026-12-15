@@ -30,6 +30,7 @@ async function createWindow() {
     minWidth: 960,
     minHeight: 640,
     title: 'StageFright',
+    icon: path.join(import.meta.dirname, 'icon.png'),
     backgroundColor: '#0d0b0a',
     show: false,
     autoHideMenuBar: true,
@@ -50,8 +51,11 @@ async function createWindow() {
   });
   win.once('closed', dispose);
   win.once('ready-to-show', () => win.show());
-  await win.loadFile(path.join(appRoot, 'src/renderer/index.html'), { query: { mode } });
+  await win.loadFile(path.join(appRoot, 'dist/index.html'), { query: { mode } });
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  app.dock?.setIcon(path.join(import.meta.dirname, 'icon.png'));
+  createWindow();
+});
 app.on('window-all-closed', () => app.quit());

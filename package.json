@@ -17,21 +17,32 @@
   },
   "overrides": {
     "koffi": "2.16.4",
-    "protobufjs": "7.6.6"
+    "protobufjs": "7.6.6",
+    "lucide-react": "1.66.0",
+    "@stylexjs/babel-plugin": "0.19.2"
   },
   "dependencies": {
+    "@astryxdesign/core": "0.7.19",
+    "@astryxdesign/theme-chocolate": "0.7.19",
     "@fontsource-variable/fraunces": "5.3.1",
     "@fontsource/atkinson-hyperlegible-next": "5.3.1",
     "@fontsource/ibm-plex-mono": "5.3.2",
-    "@smartspectra/node-sdk": "3.5.0"
+    "@smartspectra/node-sdk": "3.5.0",
+    "@stylexjs/stylex": "0.19.2",
+    "lucide-react": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.19",
     "electron": "45.7.0",
     "esbuild": "0.28.2"
   },
   "allowScripts": {
     "esbuild": false,
     "koffi": false,
-    "protobufjs": false
+    "protobufjs": false,
+    "@astryxdesign/core": false,
+    "@astryxdesign/cli": false
   }
 }
